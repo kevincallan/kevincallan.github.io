@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { site } from "../data/site.js";
-import { Reveal } from "./common/Reveal.jsx";
-import { BackToTop } from "./common/BackToTop.jsx";
 
 export function Contact() {
   // "idle" | "sending" | "success" | "error"
@@ -32,29 +30,27 @@ export function Contact() {
   return (
     <section className="section" id="contact">
       <div className="shell">
-        <Reveal className="contact panel">
+        <div className="contact">
           <div className="contact__intro">
             <p className="eyebrow">Contact</p>
-            <h2 className="contact__title">Let&apos;s build</h2>
+            <h2 className="section-title">Get in touch</h2>
             <p className="contact__lead">
-              Open to collaborations in AI infrastructure, molecular design, genomics,
-              trustworthy AI systems, and scientific software.
+              I’m interested in collaborations on scientific software, AI evaluation,
+              genomics and molecular design.
             </p>
             <ul className="contact__links">
               <li>
                 <a href={site.links.github} target="_blank" rel="noreferrer">
-                  GitHub ↗
+                  GitHub
                 </a>
               </li>
               <li>
                 <a href={site.links.linkedin} target="_blank" rel="noreferrer">
-                  LinkedIn ↗
+                  LinkedIn
                 </a>
               </li>
               <li>
-                <a href={site.links.cvPaper} target="_blank" rel="noreferrer">
-                  Computer Vision paper (PDF) ↗
-                </a>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
             </ul>
           </div>
@@ -99,9 +95,7 @@ export function Contact() {
               )}
             </form>
           )}
-        </Reveal>
-
-        <BackToTop />
+        </div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-const ACCENTS = ["var(--violet)", "var(--cyan)", "var(--mint)", "var(--amber)"];
+const ACCENTS = ["var(--violet)", "var(--cyan)", "var(--accent)", "var(--amber)"];
 
 // Deterministic pseudo-random read layout so the track looks like a pileup.
 function reads(rows = 5, perRow = 9) {

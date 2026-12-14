@@ -1,61 +1,45 @@
 export const timeline = [
   {
     period: "2025 — present",
-    accent: "mint",
     entries: [
       {
         role: "Principal Data Scientist",
         org: "UnitedHealth Group",
         detail:
-          "Agentic AI, information retrieval, enterprise AI workflows, evaluation, and orchestration. Represented at a high level only.",
+          "I build and evaluate systems that let AI agents retrieve information and coordinate work across tools.",
       },
       {
         role: "Visiting Researcher",
         org: "DCU Molecular Design Group",
         detail:
-          "DataPype — molecular design and neurodegeneration virtual screening.",
+          "I work on Panomica and DataPype to connect genomic evidence with virtual screening for neurodegeneration.",
       },
     ],
   },
   {
     period: "2026",
-    accent: "violet",
     entries: [
       {
         role: "MSc in Genomic Medicine",
         org: "Trinity College Dublin",
         detail:
-          "Graduated in 2026. My dissertation on selecting targets for small-molecule screening in neurodegeneration received a distinction.",
-      },
-    ],
-  },
-  {
-    period: "2024 — 2026",
-    accent: "violet",
-    entries: [
-      {
-        role: "Genomic medicine & multi-omics",
-        org: "Research direction",
-        detail:
-          "Population genomics, statistical genomics, multi-omics, and neurodegeneration target validation.",
+          "Graduated with a distinction for my dissertation on small-molecule screening in neurodegeneration. My studies included population genomics, statistical genetics and RNA-seq.",
       },
     ],
   },
   {
     period: "2018 — 2025",
-    accent: "rose",
     entries: [
       {
         role: "Analytics & research lead",
         org: "Meta / Facebook",
         detail:
-          "Commerce operations analytics and cross-platform analytics, then spam research, integrity, misinformation, foreign election interference, and scaled review / measurement systems. Experimentation, causal inference, data engineering, and operational quality throughout.",
+          "I led work on commerce analytics, spam, misinformation and election interference, including experiments to measure review quality.",
       },
     ],
   },
   {
     period: "Earlier",
-    accent: "amber",
     entries: [
       {
         role: "Quantitative Researcher",

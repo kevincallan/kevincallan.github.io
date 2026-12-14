@@ -21,7 +21,7 @@ const EDGES = [
   [5, 6], [5, 7], [6, 8], [7, 8], [5, 8],
 ];
 
-const accentFor = (c) => (c === "a" ? "var(--rose)" : c === "b" ? "var(--amber)" : "var(--faint)");
+const accentFor = (c) => (c === "a" ? "var(--rose)" : c === "b" ? "var(--amber)" : "var(--muted)");
 
 /**
  * Network graph highlighting two coordinated clusters against benign nodes.
@@ -56,7 +56,7 @@ export function NetworkGraph() {
       <div className="network__legend">
         <span><i style={{ background: "var(--rose)" }} /> cluster A</span>
         <span><i style={{ background: "var(--amber)" }} /> cluster B</span>
-        <span><i style={{ background: "var(--faint)" }} /> benign</span>
+        <span><i style={{ background: "var(--muted)" }} /> benign</span>
       </div>
     </div>
   );

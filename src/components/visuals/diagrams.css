@@ -1,0 +1,244 @@
+/* ---- Visual: pipeline ---- */
+.viz { width: 100%; }
+.viz--pipeline { display: flex; flex-direction: column; gap: 1.6rem; }
+.pipeline__flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+.pipeline__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 60px;
+}
+.pipeline__node {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.pipeline__pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: nodePulse 2s var(--ease) infinite;
+}
+@keyframes nodePulse {
+  0%, 100% { transform: scale(0.6); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.pipeline__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.pipeline__edge {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0.4;
+  overflow: hidden;
+}
+.pipeline__edge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: var(--accent);
+  animation: flow 2.4s linear infinite;
+}
+@keyframes flow {
+  to { left: 110%; }
+}
+.pipeline__waterfall ul { list-style: none; display: grid; gap: 0.45rem; margin-top: 0.7rem; }
+.pipeline__waterfall li {
+  display: grid;
+  grid-template-columns: 64px 1fr 32px;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pipeline__cid {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.pipeline__track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+.pipeline__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), transparent 140%);
+  transform-origin: left;
+  animation: grow 1.1s var(--ease) both;
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.pipeline__score {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  text-align: right;
+}
+
+/* ---- Visual: agent graph ---- */
+.viz--agent { position: relative; width: 100%; aspect-ratio: 10 / 7; }
+.agent__svg { width: 100%; height: 100%; }
+.agent__edge {
+  stroke: var(--hairline-strong);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 2;
+  animation: dash 3s linear infinite;
+}
+@keyframes dash { to { stroke-dashoffset: -8; } }
+.agent__node circle {
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 0.8;
+}
+.agent__node { animation: nodeFade 2.4s var(--ease) infinite; }
+@keyframes nodeFade { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+.agent__signal { fill: var(--cyan); filter: drop-shadow(0 0 3px var(--cyan)); }
+.agent__labels { position: absolute; inset: 0; pointer-events: none; }
+.agent__tag {
+  position: absolute;
+  transform: translate(-50%, -180%);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---- Visual: genome ---- */
+.viz--genome { display: flex; flex-direction: column; gap: 1rem; width: 100%; }
+.genome__axis { display: flex; justify-content: space-between; }
+.genome__axis span { width: 1px; height: 10px; background: var(--hairline-strong); }
+.genome__pileup { position: relative; height: 110px; }
+.genome__read {
+  position: absolute;
+  height: 9px;
+  border-radius: 3px;
+  opacity: 0.75;
+  animation: readIn 0.8s var(--ease) both;
+}
+@keyframes readIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 0.75; transform: none; }
+}
+.genome__expression { display: flex; flex-direction: column; gap: 0.4rem; }
+.genome__heat { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.genome__heat span {
+  height: 18px;
+  border-radius: 3px;
+  background: var(--violet);
+  animation: readIn 0.9s var(--ease) both;
+}
+
+/* ---- Visual: network ---- */
+.viz--network { width: 100%; }
+.viz--network svg { width: 100%; aspect-ratio: 10 / 8; }
+.network__edge {
+  stroke: var(--hairline-strong);
+  stroke-width: 0.5;
+  animation: nodeFade 3s var(--ease) infinite;
+}
+.network__node { animation: nodePop 0.6s var(--ease) both; }
+.network__node.is-flagged { filter: drop-shadow(0 0 3px currentColor); }
+@keyframes nodePop { from { opacity: 0; r: 0; } }
+.network__legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+.network__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.network__legend i { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ---- Visual: cv ---- */
+.viz--cv { display: flex; flex-direction: column; gap: 1.1rem; width: 100%; }
+.cv__frames { display: flex; gap: 0.6rem; }
+.cv__frame {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(239,189,104,0.08), rgba(127,214,231,0.05));
+  overflow: hidden;
+  animation: nodeFade 3s var(--ease) infinite;
+}
+.cv__face {
+  position: absolute;
+  width: 26%;
+  height: 30%;
+  border: 1.5px solid var(--amber);
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgba(239, 189, 104, 0.4);
+}
+.cv__scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: scan 2.6s linear infinite;
+}
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+.cv__features { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cv__feature {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  animation: readIn 0.8s var(--ease) both;
+}
+.cv__meter { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+.cv__gauge {
+  flex: 1;
+  min-width: 120px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+.cv__gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber), var(--rose));
+  transition: width 1s var(--ease);
+}
+.cv__value {
+  font-family: var(--font-mono);
+  color: var(--amber);
+  font-size: 0.9rem;
+}

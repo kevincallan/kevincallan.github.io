@@ -1,26 +1,61 @@
 import { site } from "./site.js";
 
 export const categories = [
-  { id: "molecular", label: "Molecular design & genomics", accent: "cyan" },
-  { id: "agentic", label: "Agentic AI & retrieval", accent: "mint" },
-  { id: "vision", label: "Computer vision", accent: "amber" },
-  { id: "data-eng", label: "Data engineering & streaming", accent: "violet" },
-  { id: "web", label: "Web / product experiments", accent: "rose" },
-  { id: "legacy", label: "Legacy / learning artefacts", accent: "muted" },
+  { id: "molecular", label: "Molecular design & genomics" },
+  { id: "agentic", label: "Agentic AI & retrieval" },
+  { id: "vision", label: "Computer vision" },
+  { id: "data-eng", label: "Data engineering & streaming" },
+  { id: "web", label: "Web & product" },
+  { id: "legacy", label: "Utilities & reference" },
 ];
 
-// `visibility` values are verified against GitHub. Per the brief's content-safety
-// rules, private repos are summarised at purpose/theme level only.
+// Private projects may link to a public case study. Their source repositories are omitted.
 export const projects = [
-  // Molecular design & genomics
+  {
+    name: "Panomica",
+    category: "molecular",
+    visibility: "private",
+    url: "#panomica",
+    linkLabel: "Read the case study",
+    summary: "Research workspace connecting cited evidence, controlled computation and review.",
+    why: "The workspace grew from my RNA-seq workflow. It now connects research papers, analysis plans and experiment reports.",
+    stack: ["Python", "TypeScript", "RNA-seq", "Information retrieval"],
+  },
   {
     name: "DataPype",
     category: "molecular",
     visibility: "private",
-    url: "https://github.com/kevincallan/DataPype",
     summary: "Target-agnostic virtual screening pipeline for drug discovery.",
     why: "Flagship molecular-design research with the DCU Molecular Design Group.",
     stack: ["Python", "OpenEye", "RDKit"],
+  },
+  {
+    name: "Small-Molecule Modulators in Neurodegeneration",
+    category: "molecular",
+    visibility: "public",
+    url: site.links.dissertationApp,
+    linkLabel: "Open the companion",
+    summary: "Interactive companion to my MSc dissertation in Genomic Medicine.",
+    why: "Explore the five screening targets and the evidence behind the compound rankings.",
+    stack: ["React", "Vite", "Vercel"],
+  },
+  {
+    name: "info_retrieval_pipelines",
+    category: "agentic",
+    visibility: "public",
+    url: "https://github.com/kevincallan/info_retrieval_pipelines",
+    summary: "Information retrieval pipeline building blocks.",
+    why: "Retrieval foundations for agentic systems.",
+    stack: ["Python"],
+  },
+  {
+    name: "Garden Sage",
+    category: "web",
+    visibility: "private",
+    summary:
+      "Plant-care app with a SwiftUI client and self-hosted image analysis.",
+    why: "Tracks a plant from photo identification and diagnosis through to care reminders.",
+    stack: ["SwiftUI", "Django", "FastAPI", "PostgreSQL", "Celery", "Redis"],
   },
   {
     name: "datapype-ui",
@@ -30,24 +65,6 @@ export const projects = [
     summary: "EGFR benchmark dashboard for virtual screening results.",
     why: "Makes screening benchmarks legible and comparable.",
     stack: ["TypeScript", "React"],
-  },
-  {
-    name: "Small-Molecule Modulators in Neurodegeneration",
-    category: "molecular",
-    visibility: "public",
-    url: site.links.dissertationApp,
-    summary: "Interactive companion to my MSc dissertation in Genomic Medicine.",
-    why: "Explore the five screening targets and the evidence behind the compound rankings.",
-    stack: ["React", "Vite", "Vercel"],
-  },
-  {
-    name: "Panomica",
-    category: "molecular",
-    visibility: "private",
-    url: "https://github.com/kevincallan/Panomica",
-    summary: "Reproducible RNA-seq analysis pipeline with multi-method trimming comparison.",
-    why: "Reproducible omics tooling for target validation.",
-    stack: ["Python", "RNA-seq"],
   },
   {
     name: "alphagenome_research",
@@ -85,17 +102,6 @@ export const projects = [
     why: "Genomic foundation-model experimentation.",
     stack: ["Jupyter", "Python"],
   },
-
-  // Agentic AI & retrieval
-  {
-    name: "info_retrieval_pipelines",
-    category: "agentic",
-    visibility: "public",
-    url: "https://github.com/kevincallan/info_retrieval_pipelines",
-    summary: "Information retrieval pipeline building blocks.",
-    why: "Retrieval foundations for agentic systems.",
-    stack: ["Python"],
-  },
   {
     name: "parameter-golf",
     category: "agentic",
@@ -109,7 +115,6 @@ export const projects = [
     name: "ai-cv-creator",
     category: "agentic",
     visibility: "private",
-    url: "https://github.com/kevincallan/ai-cv-creator",
     summary: "AI-assisted CV generation tooling.",
     why: "Applied LLM product experiment.",
     stack: ["Python", "LLM"],
@@ -118,13 +123,10 @@ export const projects = [
     name: "resume_builder",
     category: "agentic",
     visibility: "private",
-    url: "https://github.com/kevincallan/resume_builder",
     summary: "Programmatic resume building.",
     why: "Document-generation automation.",
     stack: ["Python"],
   },
-
-  // Computer vision
   {
     name: "emotion_recognition",
     category: "vision",
@@ -134,8 +136,6 @@ export const projects = [
     why: "Applied computer-vision classification.",
     stack: ["Jupyter", "CV"],
   },
-
-  // Data engineering & streaming
   {
     name: "Kafka_Streaming_Chicago_Transit",
     category: "data-eng",
@@ -172,38 +172,23 @@ export const projects = [
     why: "End-to-end streaming analytics project.",
     stack: ["Python", "Spark", "Kafka"],
   },
-
-  // Web / product experiments
-  {
-    name: "Garden Sage",
-    category: "web",
-    visibility: "private",
-    url: "https://github.com/kevincallan/portfolio",
-    summary:
-      "iOS-first plant-care companion: native SwiftUI client, Django API, and a FastAPI model-runner for plant image analysis.",
-    why: "End-to-end product — photo → identify → diagnose → remember → nudge — with self-hosted AI for cost control.",
-    stack: ["SwiftUI", "Django", "FastAPI", "PostgreSQL", "Celery", "Redis"],
-  },
   {
     name: "kevincallan.github.io",
     category: "web",
     visibility: "public",
     url: "https://github.com/kevincallan/kevincallan.github.io",
-    summary: "This site — personal research and engineering portfolio.",
-    why: "The repository you are looking at now.",
+    summary: "Source for this research and engineering portfolio.",
+    why: "Built with React and Vite and published on GitHub Pages.",
     stack: ["React", "Vite"],
   },
   {
     name: "Personal-Website-Files",
     category: "web",
     visibility: "private",
-    url: "https://github.com/kevincallan/Personal-Website-Files",
     summary: "Working files for the personal website.",
     why: "Asset and content staging.",
     stack: ["Jupyter"],
   },
-
-  // Legacy / learning artefacts
   {
     name: "quick_eda",
     category: "legacy",

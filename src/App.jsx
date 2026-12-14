@@ -1,6 +1,6 @@
 import { Nav } from "./components/Nav.jsx";
 import { Hero } from "./components/Hero.jsx";
-import { Focus } from "./components/Focus.jsx";
+import { Panomica } from "./components/Panomica.jsx";
 import { CaseStudies } from "./components/CaseStudies.jsx";
 import { RepoAtlas } from "./components/RepoAtlas.jsx";
 import { Research } from "./components/Research.jsx";
@@ -19,10 +19,10 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <Focus />
+        <div id="focus"><Panomica /></div>
+        <Research />
         <CaseStudies />
         <RepoAtlas />
-        <Research />
         <Timeline />
         <Skills />
         <Contact />

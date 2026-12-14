@@ -1,15 +1,15 @@
 const STAGES = [
   { id: "input", label: "Input", accent: "var(--cyan)" },
   { id: "prep", label: "Ligand prep", accent: "var(--cyan)" },
-  { id: "dock", label: "Docking", accent: "var(--mint)" },
-  { id: "shape", label: "Shape", accent: "var(--mint)" },
+  { id: "dock", label: "Docking", accent: "var(--accent)" },
+  { id: "shape", label: "Shape", accent: "var(--accent)" },
   { id: "pharm", label: "Pharmacophore", accent: "var(--violet)" },
   { id: "consensus", label: "Consensus", accent: "var(--amber)" },
   { id: "shortlist", label: "Shortlist", accent: "var(--rose)" },
 ];
 
 const COMPOUNDS = [
-  { id: "CMP-014", score: 96, accent: "var(--mint)" },
+  { id: "CMP-014", score: 96, accent: "var(--accent)" },
   { id: "CMP-227", score: 91, accent: "var(--cyan)" },
   { id: "CMP-008", score: 84, accent: "var(--cyan)" },
   { id: "CMP-193", score: 77, accent: "var(--violet)" },

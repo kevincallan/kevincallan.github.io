@@ -1,81 +1,67 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { navItems, site } from "../data/site.js";
 import { applyTheme, getInitialTheme } from "../lib/theme.js";
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(getInitialTheme);
+  const toggle = useRef(null);
+  const header = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    function closeOutside(event) {
+      if (!header.current.contains(event.target)) setOpen(false);
+    }
+    function onKey(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [open]);
 
-  const toggleTheme = () => {
+  function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
     applyTheme(next);
-  };
-
-  const close = () => setOpen(false);
+  }
 
   return (
-    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
+    <header className="nav" ref={header}>
       <div className="nav__inner shell">
-        <a href="#main" className="nav__brand" onClick={close}>
-          <span className="nav__mark" aria-hidden="true" />
-          Kevin Callan
+        <a href="#hero" className="nav__brand" onClick={() => setOpen(false)}>
+          <img src="/favicon.svg" width="30" height="30" alt="" />
+          {site.name}
         </a>
-
-        <nav id="nav-menu" className={`nav__menu ${open ? "is-open" : ""}`} aria-label="Primary">
-          <ul>
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`} onClick={close}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            className="nav__cta"
-            href={site.links.github}
-            target="_blank"
-            rel="noreferrer"
-            onClick={close}
-          >
-            GitHub
-          </a>
-        </nav>
-
         <div className="nav__controls">
-          <button
-            type="button"
-            className="nav__theme"
-            onClick={toggleTheme}
-            aria-pressed={theme === "dark"}
-            title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-          >
-            <span className="visually-hidden">
-              {theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-            </span>
-            <span aria-hidden="true">{theme === "light" ? "◐" : "◑"}</span>
+          <button type="button" className="nav__theme" onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>
+            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
           </button>
-
-          <button
-            type="button"
-            className="nav__toggle"
-            aria-expanded={open}
-            aria-controls="nav-menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="visually-hidden">Toggle menu</span>
-            <span className={`nav__burger ${open ? "is-open" : ""}`} aria-hidden="true" />
+          <a className="nav__contact" href="#contact" onClick={() => setOpen(false)}>Contact</a>
+          <button type="button" className="nav__toggle" ref={toggle} aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"} aria-controls="nav-menu"
+            onClick={() => setOpen(!open)}>
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
+        <nav id="nav-menu" className={open ? "nav__menu is-open" : "nav__menu"} aria-label="Primary">
+          {navItems.map((item) => (
+            <a key={item.id} href={`#${item.id}`} onClick={() => setOpen(false)}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );
