@@ -63,7 +63,7 @@ export const timeline = [
         role: "BA Economics & Finance",
         org: "Maynooth University",
         detail:
-          "First Class Honours, top 1% of class. Econometrics, derivatives, and portfolio optimisation.",
+          "First Class Honours. Econometrics, derivatives, and portfolio optimisation.",
       },
       {
         role: "CFA Level I (passed, 2017)",
